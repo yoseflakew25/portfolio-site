@@ -2,48 +2,41 @@ import Link from "next/link"
 
 import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
-import { getBuildInfo, getStack } from "@/lib/build-info"
+import { getBuildInfo } from "@/lib/build-info"
 import { cn } from "@/lib/utils"
-import { Separator } from "@/components/ui/separator"
-import { DmcaIcon, GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons"
-import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
+import {
+  DmcaIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  TelegramIcon,
+  XIcon,
+} from "@/components/icons"
+import { ChanhDaiMarkIsometric } from "@/features/portfolio/components/chanhdai-mark-isometric"
+import {
+  HandwrittenArrow,
+  HandwrittenNote,
+} from "@/features/portfolio/components/handwritten-note"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
+import { USER } from "@/features/portfolio/data/user"
 
-// Imported here rather than through `@/config/site`, which client components
-// pull in, to keep the manifest out of client bundles.
-import packageJson from "../../package.json"
-// Precomputed by `pnpm registry:build`, so the count costs no registry import.
 import registryStats from "../../registry-stats.json"
 import { ChanhDaiMark } from "./chanhdai-mark"
 
-const INSPIRED_BY = [
-  "Tailwind CSS",
-  "shadcn/ui",
-  "Vercel",
-  "Evil Charts",
-  "Devouring Details",
-  "Skiper UI",
-  "Making Software",
-  "shadcncraft",
-]
-
 const OPENPANEL_URL =
-  "https://openpanel.dev?utm_source=chanhdai.com&utm_medium=referral&utm_campaign=footer"
+  "https://openpanel.dev?utm_source=yoseflakew.com&utm_medium=referral&utm_campaign=footer"
 
-// Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
-// would read `ncdai.localhost` in dev.
-const SITE_TITLE = "chanhdai.com"
-
-const SITE_SUBTITLE = packageJson.description
-
-/** Footer laid out as the title block of a technical drawing. */
+/**
+ * Closing plate for the site — same blueprint grammar as the hero:
+ * figure + caption, handwritten margin note, screen lines, sparse title block.
+ */
 export function SiteFooterCad() {
-  const xLink = SOCIAL.x
-  const githubLink = SOCIAL.github
-  const linkedinLink = SOCIAL.linkedin
-
   const build = getBuildInfo()
-  const stack = getStack()
+  const socials = [
+    { ...SOCIAL.x, icon: XIcon, label: "X Profile" },
+    { ...SOCIAL.github, icon: GitHubIcon, label: "GitHub Profile" },
+    { ...SOCIAL.linkedin, icon: LinkedInIcon, label: "LinkedIn Profile" },
+    { ...SOCIAL.telegram, icon: TelegramIcon, label: "Telegram Profile" },
+  ] as const
 
   return (
     <footer className="max-w-screen overflow-x-clip px-2">
@@ -52,141 +45,148 @@ export function SiteFooterCad() {
           <div className="stripe-divider h-12" />
         </div>
 
-        <div className="relative">
-          <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm">
-            <span className="font-medium">{SITE_TITLE}</span>
-            <span className="font-sans text-muted-foreground">
-              {SITE_SUBTITLE}
-            </span>
-          </div>
+        {/* Closing composition — mirrors ProfileHeader's figure / meta split */}
+        <div className="screen-line-bottom grid grid-cols-1 overflow-y-clip sm:grid-cols-[1.15fr_0.85fr]">
+          <figure className="relative border-line p-2 sm:border-r sm:p-4">
+            <ChanhDaiMarkIsometric />
 
-          <dl className="grid grid-cols-2 gap-px bg-line font-mono md:grid-cols-4">
-            <Field label="Crafted by">
-              <a
-                className="link-underline"
-                href={xLink.href}
-                target="_blank"
-                rel="noopener"
-              >
-                {xLink.handle}
-              </a>
-            </Field>
-
-            <Field label="Build">
-              <BuildValue build={build} />
-            </Field>
-
-            <Field label="Date">
-              <time dateTime={build.date}>{build.date}</time>
-            </Field>
-
-            <Field label="Registry">{registryStats.total} items</Field>
-
-            <Field label="Deployed on">
-              <span className="font-sans" aria-hidden>
-                ▲
+            <HandwrittenNote
+              className="top-3 right-full hidden w-32 flex-col items-end pointer-fine:xl:flex"
+              aria-hidden
+            >
+              <span className="mr-2 rotate-6 text-right">
+                that&apos;s the
+                <span className="block" />
+                whole sheet
               </span>
-              <span className="sr-only">Vercel</span>
-            </Field>
+              <HandwrittenArrow className="mr-1 -scale-x-100 rotate-12" />
+            </HandwrittenNote>
 
-            <Field label="Source code">
-              <a
-                className="link-underline"
-                href={SOURCE_CODE_GITHUB_URL}
-                target="_blank"
-                rel="noopener"
-              >
-                GitHub
-              </a>
-            </Field>
+            <HandwrittenNote
+              className="right-3 bottom-10 hidden w-28 flex-col items-start pointer-fine:xl:flex"
+              aria-hidden
+            >
+              <HandwrittenArrow className="-rotate-12" />
+              <span className="ml-2 -rotate-3">
+                say hi
+                <span className="block" />
+                down here
+              </span>
+            </HandwrittenNote>
 
-            <Field label="License">
-              <a
-                className="link-underline"
-                href={LICENSE.url}
-                target="_blank"
-                rel="noopener"
-              >
-                {LICENSE.name}
-              </a>
-            </Field>
+            <figcaption className="pointer-events-none absolute right-3 bottom-3 font-serif text-sm/none tracking-wide text-[color-mix(in_oklab,var(--muted-foreground)_60%,var(--background))] tabular-nums select-none">
+              Fig. ∞.
+            </figcaption>
+          </figure>
 
-            <Field label="Typeface">Geist</Field>
+          <div className="flex flex-col border-t border-line sm:border-t-0">
+            <div className="screen-line-bottom flex items-baseline justify-between gap-3 px-4 py-2.5 font-mono text-[0.625rem]/none tracking-[0.18em] text-muted-foreground uppercase">
+              <span>Sheet</span>
+              <span>end of drawing</span>
+            </div>
 
-            <Field className="col-span-2" label="Stack">
-              <ul className="flex flex-col gap-0.5">
-                {stack.map((entry) => (
-                  <li key={entry}>{entry}</li>
-                ))}
-              </ul>
-            </Field>
+            <div className="flex flex-1 flex-col justify-end px-4 pt-5 pb-4">
+              <p className="font-heading text-[1.75rem]/none font-medium tracking-tight">
+                {USER.displayName}
+              </p>
+              <p className="mt-2 max-w-[18rem] text-sm text-pretty text-muted-foreground">
+                {USER.bio}
+              </p>
+              <p className="mt-4 font-mono text-[0.625rem] tracking-wider text-muted-foreground uppercase">
+                Rev. {build.date.replaceAll("-", ".")}
+              </p>
+            </div>
 
-            <Field label="Analytics">
-              <ul className="flex flex-col gap-0.5">
-                <li>
-                  <a
-                    className="link-underline"
-                    href={OPENPANEL_URL}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    OpenPanel
-                  </a>
-                </li>
-                <li>Google Analytics</li>
-              </ul>
-            </Field>
-
-            <Field label="For agents">
-              <ul className="flex flex-col gap-0.5">
-                <li>
-                  <a
-                    className="link-underline"
-                    href="/llms.txt"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    llms.txt
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="link-underline"
-                    href="/index.md"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    index.md
-                  </a>
-                </li>
-              </ul>
-            </Field>
-
-            <Field className="col-span-2 md:col-span-4" label="Inspired by">
-              {/*
-                Cancelling the cell padding and repeating the parent's column
-                count and gap lands these columns on the same grid lines as the
-                cells above, rather than dividing the padded width.
-              */}
-              <ol className="-mx-4 grid grid-cols-2 gap-x-px gap-y-0.5 font-sans md:grid-cols-4">
-                {INSPIRED_BY.map((name, index) => (
-                  <li className="flex gap-2 px-4" key={name}>
-                    {/* Hidden: the list element already conveys the position. */}
-                    <span
-                      className="font-mono text-muted-foreground/80"
-                      aria-hidden
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {name}
-                  </li>
-                ))}
-              </ol>
-            </Field>
-          </dl>
+            <dl className="grid grid-cols-2 gap-px border-t border-line bg-line">
+              <MetaCell label="Build">
+                <BuildValue build={build} />
+              </MetaCell>
+              <MetaCell label="Registry">{registryStats.total} items</MetaCell>
+              <MetaCell label="License">
+                <a
+                  className="link-underline"
+                  href={LICENSE.url}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {LICENSE.name}
+                </a>
+              </MetaCell>
+              <MetaCell label="Source">
+                <a
+                  className="link-underline"
+                  href={SOURCE_CODE_GITHUB_URL}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              </MetaCell>
+            </dl>
+          </div>
         </div>
 
-        <div className="screen-line-top h-4" />
+        {/* Social rails — full-width blueprint rows instead of icon chips */}
+        <ul className="screen-line-bottom divide-y divide-line">
+          {socials.map(({ title, handle, href, icon: Icon, label }) => (
+            <li key={title}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                aria-label={label}
+                className="group/social flex items-center gap-3 px-4 py-3 transition-[background-color] hover:bg-foreground/3"
+              >
+                <Icon className="size-4 shrink-0 text-muted-foreground transition-[color] group-hover/social:text-foreground" />
+                <span className="font-mono text-[0.625rem] tracking-[0.16em] text-muted-foreground uppercase">
+                  {title}
+                </span>
+                <span className="ml-auto font-mono text-sm tabular-nums transition-[color] group-hover/social:text-foreground">
+                  {handle}
+                </span>
+                <span
+                  className="font-mono text-muted-foreground/50 transition-[color,transform] group-hover/social:translate-x-0.5 group-hover/social:text-foreground"
+                  aria-hidden
+                >
+                  ↗
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Agent / ops strip */}
+        <div className="screen-line-bottom flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 font-mono text-[0.6875rem] text-muted-foreground">
+          <span className="tracking-wider uppercase">For agents</span>
+          <span aria-hidden>·</span>
+          <a
+            className="link-underline"
+            href="/llms.txt"
+            target="_blank"
+            rel="noopener"
+          >
+            llms.txt
+          </a>
+          <a
+            className="link-underline"
+            href="/index.md"
+            target="_blank"
+            rel="noopener"
+          >
+            index.md
+          </a>
+          <span aria-hidden className="hidden sm:inline">
+            ·
+          </span>
+          <a
+            className="hidden link-underline sm:inline"
+            href={OPENPANEL_URL}
+            target="_blank"
+            rel="noopener"
+          >
+            OpenPanel
+          </a>
+        </div>
 
         <div className="screen-line-top screen-line-bottom flex items-center gap-3 screen-line-bottom-border px-4 py-3 text-muted-foreground">
           <Link
@@ -196,51 +196,6 @@ export function SiteFooterCad() {
           >
             <ChanhDaiMark className="h-4" />
           </Link>
-
-          <a
-            className="flex items-center transition-[color] hover:text-foreground"
-            href={xLink.href}
-            target="_blank"
-            rel="noopener"
-            aria-label="X Profile"
-          >
-            <XIcon className="size-4" />
-          </a>
-
-          <Separator
-            orientation="vertical"
-            className="data-vertical:h-4 data-vertical:self-center"
-          />
-
-          <a
-            className="flex items-center transition-[color] hover:text-foreground"
-            href={githubLink.href}
-            target="_blank"
-            rel="noopener"
-            aria-label="GitHub Profile"
-          >
-            <GitHubIcon className="size-4" />
-          </a>
-
-          <Separator
-            orientation="vertical"
-            className="data-vertical:h-4 data-vertical:self-center"
-          />
-
-          <a
-            className="flex items-center transition-[color] hover:text-foreground"
-            href={linkedinLink.href}
-            target="_blank"
-            rel="noopener"
-            aria-label="LinkedIn Profile"
-          >
-            <LinkedInIcon className="size-4" />
-          </a>
-
-          <Separator
-            orientation="vertical"
-            className="data-vertical:h-4 data-vertical:self-center"
-          />
 
           <a
             className="flex items-center transition-[color] hover:text-foreground"
@@ -257,8 +212,6 @@ export function SiteFooterCad() {
         </div>
       </div>
 
-      <SiteFooterInteractiveLogotype />
-
       <div className="h-(--fade-bottom-height)" />
       <div className="pb-[env(safe-area-inset-bottom,0)]" />
     </footer>
@@ -267,7 +220,7 @@ export function SiteFooterCad() {
 
 function BuildValue({ build }: { build: BuildInfo }) {
   if (!build.commitShortSha) {
-    return <span className="text-muted-foreground">unavailable</span>
+    return <span className="text-muted-foreground">local</span>
   }
 
   return (
@@ -284,7 +237,6 @@ function BuildValue({ build }: { build: BuildInfo }) {
       ) : (
         build.commitShortSha
       )}
-
       {build.environment !== "production" && (
         <span className="text-muted-foreground">
           {" "}
@@ -295,7 +247,7 @@ function BuildValue({ build }: { build: BuildInfo }) {
   )
 }
 
-function Field({
+function MetaCell({
   className,
   label,
   children,
@@ -311,10 +263,10 @@ function Field({
         className
       )}
     >
-      <dt className="text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase">
+      <dt className="font-mono text-[0.625rem]/none tracking-[0.16em] text-muted-foreground uppercase">
         {label}
       </dt>
-      <dd className="text-sm">{children}</dd>
+      <dd className="font-mono text-sm">{children}</dd>
     </div>
   )
 }

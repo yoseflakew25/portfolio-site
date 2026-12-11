@@ -6,7 +6,7 @@ import { USER } from "@/features/portfolio/data/user"
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://chanhdai.com",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://yoseflakew.com",
   ogImage: USER.ogImage,
   description: USER.bio,
   keywords: USER.keywords,
@@ -14,7 +14,7 @@ export const SITE_INFO = {
 
 export const LICENSE = {
   name: "MIT License",
-  url: "https://github.com/ncdai/chanhdai.com/blob/main/LICENSE",
+  url: "https://github.com/yoseflakew25/portfolio-site/blob/main/LICENSE",
 }
 
 export const META_THEME_COLORS = {
@@ -24,24 +24,16 @@ export const META_THEME_COLORS = {
 
 export const MAIN_NAV: NavItem<Route>[] = [
   {
-    title: "Components",
-    href: "/components",
+    title: "Work",
+    href: "/#projects" as Route,
   },
   {
-    title: "Blocks",
-    href: "/blocks",
+    title: "Experience",
+    href: "/#experience" as Route,
   },
   {
-    title: "Craft",
-    href: "/craft",
-  },
-  {
-    title: "Blog",
-    href: "/blog",
-  },
-  {
-    title: "Sponsors",
-    href: "/sponsors",
+    title: "Stack",
+    href: "/#stack" as Route,
   },
 ]
 
@@ -55,11 +47,12 @@ export const MOBILE_NAV: NavItem<Route>[] = [
 
 export const X_HANDLE = SOCIAL.x.handle
 export const GITHUB_USERNAME = SOCIAL.github.handle
-export const SOURCE_CODE_GITHUB_REPO = "ncdai/chanhdai.com"
-export const SOURCE_CODE_GITHUB_URL = "https://github.com/ncdai/chanhdai.com"
+export const SOURCE_CODE_GITHUB_REPO = "yoseflakew25/portfolio-site"
+export const SOURCE_CODE_GITHUB_URL =
+  "https://github.com/yoseflakew25/portfolio-site"
 
-export const SPONSORSHIP_URL = "https://github.com/sponsors/ncdai"
+export const SPONSORSHIP_URL = "https://github.com/sponsors/yoseflakew25"
 
 export const UTM_PARAMS = {
-  utm_source: "chanhdai.com",
+  utm_source: "yoseflakew.com",
 }

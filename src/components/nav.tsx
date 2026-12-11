@@ -50,7 +50,7 @@ export function NavItem({
   return (
     <Link
       className={cn(
-        "text-sm font-medium tracking-wide text-muted-foreground transition-[color] hover:text-foreground aria-[current=page]:text-foreground",
+        "font-heading text-[15px] tracking-wide text-muted-foreground transition-[color] hover:text-foreground aria-[current=page]:text-foreground",
         className
       )}
       {...props}

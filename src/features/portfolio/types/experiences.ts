@@ -30,6 +30,11 @@ export type Experience = {
   companyIcon?: React.ReactElement
   /** URL to the company's website. */
   companyWebsite?: string
+  /**
+   * Optional screenshot / cover used by the desktop hover preview.
+   * Falls back to `/api/og-preview` for http(s) company sites.
+   */
+  previewImage?: string
   location?: string
   locationType?: "On-site" | "Hybrid" | "Remote"
   /** Roles held at this company; keep newest first for display. */

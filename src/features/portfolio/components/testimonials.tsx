@@ -69,9 +69,14 @@ export function Testimonials() {
 
       <div className="flex items-center justify-center py-4">
         <h2 className="text-center text-sm/none font-medium text-muted-foreground">
-          Trusted by top builders on{" "}
-          <a href={SOCIAL.x.href} target="_blank" rel="noopener" aria-label="X">
-            𝕏
+          Trusted by collaborators on{" "}
+          <a
+            href={SOCIAL.github.href}
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+          >
+            GitHub
           </a>
         </h2>
       </div>

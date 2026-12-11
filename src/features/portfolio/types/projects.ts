@@ -14,6 +14,11 @@ export type Project = {
   }
   /** Public URL (site, repository, demo, or video). */
   link: string
+  /**
+   * Optional screenshot / cover used by the desktop hover preview.
+   * Falls back to `/api/og-preview` for http(s) site links.
+   */
+  previewImage?: string
   /** Tags/technologies for chips or filtering. */
   skills: string[]
   /** Optional rich description; Markdown and line breaks supported. */
