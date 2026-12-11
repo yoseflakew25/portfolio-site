@@ -1,65 +1,63 @@
 import type { User } from "@/features/portfolio/types/user"
 
 export const USER: User = {
-  firstName: "Chánh Đại",
-  lastName: "Nguyễn",
-  displayName: "Chánh Đại",
-  username: "ncdai",
+  firstName: "Yosef",
+  lastName: "Lakew",
+  displayName: "Yosef Lakew",
+  username: "yoseflakew25",
   gender: "male",
   pronouns: "he/him",
-  bio: "Creating with code. Small details matter.",
+  bio: "Full-stack engineer building production systems worldwide.",
   flipSentences: [
-    "Creating with code. Small details matter.",
-    "Design Engineer.",
-    "Open source contributor.",
-    "I own a vintage iPhone.",
+    "Full-stack engineer building production systems worldwide.",
+    "I ship fast and optimize relentlessly.",
+    "UI/UX-minded engineer.",
+    "Based in Addis Ababa, Ethiopia.",
   ],
-  address: "Ho Chi Minh City, Viet Nam",
-  phoneNumberB64: "Kzg0Nzc3ODg4MTQ4", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
-  emailB64: "ZGFpQGNoYW5oZGFpLmNvbQ==", // base64 encoded
-  website: "https://chanhdai.com",
-  jobTitle: "Design Engineer",
+  address: "Addis Ababa, Ethiopia",
+  phoneNumberB64: "KzI1MTk0MTEyMTk0NA==", // +251941121944
+  emailB64: "eW9zZWZsYWtld2RldkBnbWFpbC5jb20=", // yoseflakewdev@gmail.com
+  website: "https://yoseflakew.com",
+  jobTitle: "Full-Stack Engineer",
   jobs: [
     {
-      title: "Design Engineer",
-      company: "shadcncraft",
-      website: "https://shadcncraft.com?atp=ncdai",
-      experienceId: "shadcncraft",
+      title: "Full-Stack Engineer",
+      company: "Yuba",
+      website: "https://yoseflakew.com",
+      experienceId: "yuba",
     },
     {
-      title: "Founder",
-      company: "Quaric",
-      website: "https://quaric.com",
-      experienceId: "quaric",
+      title: "Lead Full-Stack Developer",
+      company: "Akil (by A2SV)",
+      website: "https://akilconnect.org",
+      experienceId: "akil",
     },
   ],
-  about: `- I’m Chánh Đại (call me Dai) — a Design Engineer with 5+ years of experience, known for pixel-perfect execution and an obsessive attention to detail.
-- Passionate about exploring new technologies and turning ideas into reality through polished, thoughtfully crafted projects.
-- Creator of [chanhdai.com](https://github.com/ncdai/chanhdai.com) (2.2k stars), [React Wheel Picker](https://react-wheel-picker.chanhdai.com) (50k+ weekly downloads, ▲ Vercel OSS Program), and [ZaDark](https://zadark.com) (80k+ downloads, 30k+ users) — peak metrics.
+  about: `- I'm Yosef Lakew — a Full-Stack Engineer and UI/UX-minded builder with experience shipping production platforms across venture building, talent, and NGO work.
+- Passionate about tools that are user-friendly, simple, and delightful — from AI-assisted workflows to polished product UIs.
+- Stats from shipped work: 5+ companies, 2K+ users, 6+ production projects.
 `,
-  avatar: "/images/avatar.png",
-  avatarSketch: "/images/avatar.png",
+  avatar: "https://avatars.githubusercontent.com/u/80267669?v=4",
+  avatarSketch: "https://avatars.githubusercontent.com/u/80267669?v=4",
   avatarVariants: {
-    lightOff: "/images/avatar.png",
-    lightOn: "/images/avatar.png",
-    darkOff: "/images/avatar.png",
-    darkOn: "/images/avatar.png",
+    lightOff: "https://avatars.githubusercontent.com/u/80267669?v=4",
+    lightOn: "https://avatars.githubusercontent.com/u/80267669?v=4",
+    darkOff: "https://avatars.githubusercontent.com/u/80267669?v=4",
+    darkOn: "https://avatars.githubusercontent.com/u/80267669?v=4",
   },
-  ogImage:
-    "https://assets.chanhdai.com/images/screenshot-og-image-dark.png?t=1778602757",
-  namePronunciationUrl: "https://assets.chanhdai.com/audio/chanhdai.mp3",
-  timeZone: "Asia/Ho_Chi_Minh",
+  ogImage: "https://avatars.githubusercontent.com/u/80267669?v=4",
+  namePronunciationUrl: "",
+  timeZone: "Africa/Addis_Ababa",
   keywords: [
-    "ncdai",
-    "nguyenchanhdai",
-    "nguyen chanh dai",
-    "chanhdai",
-    "chanh dai",
-    "iamncdai",
-    "quaric",
-    "zadark",
-    "nguyễn chánh đại",
-    "chánh đại",
+    "yosef lakew",
+    "yoseflakew",
+    "yoseflakew25",
+    "yoseflakewdev",
+    "full-stack engineer",
+    "addis ababa",
+    "a2sv",
+    "next.js",
+    "fastapi",
   ],
-  dateCreated: "2023-10-20", // YYYY-MM-DD
+  dateCreated: "2024-01-01",
 }

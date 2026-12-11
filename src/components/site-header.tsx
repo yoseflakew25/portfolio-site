@@ -5,7 +5,6 @@ import { MAIN_NAV } from "@/config/site"
 import { Separator } from "@/components/ui/separator"
 import { ChanhDaiMark } from "@/components/chanhdai-mark"
 import { NavDesktop } from "@/components/nav-desktop"
-import { NavItemGitHub } from "@/components/nav-item-github"
 import { ThemeToggle } from "@/components/theme-toggle"
 import blocks from "@/registry/__blocks__.json"
 import { BOOKMARKS } from "@/features/bookmark/data"
@@ -46,15 +45,11 @@ export function SiteHeader() {
           </Link>
         </BrandContextMenu>
 
-        <div className="flex-1" />
-
         <NavDesktop items={MAIN_NAV} />
 
+        <div className="flex-1" />
+
         <div className="flex items-center max-sm:*:data-[slot=command-menu-trigger]:hidden">
-          <Separator
-            orientation="vertical"
-            className="mr-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
-          />
           <CommandMenu
             docs={docPreviews}
             blocks={blocks}
@@ -64,11 +59,6 @@ export function SiteHeader() {
           <Separator
             orientation="vertical"
             className="mx-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
-          />
-          <NavItemGitHub />
-          <Separator
-            orientation="vertical"
-            className="mx-2 data-vertical:h-5 data-vertical:self-center"
           />
           <ThemeToggle />
         </div>

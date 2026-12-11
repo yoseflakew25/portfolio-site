@@ -29,7 +29,7 @@ export function CollapsibleList<T>({
             key={
               typeof keyExtractor === "function" ? keyExtractor(item) : index
             }
-            className="border-b border-line"
+            className="overflow-visible border-b border-line"
           >
             {renderItem(item)}
           </li>
@@ -44,7 +44,7 @@ export function CollapsibleList<T>({
                 ? keyExtractor(item)
                 : max + index
             }
-            className="border-b border-line"
+            className="overflow-visible border-b border-line"
           >
             {renderItem(item)}
           </li>

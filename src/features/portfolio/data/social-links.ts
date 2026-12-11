@@ -8,37 +8,26 @@ import type { SocialProfile } from "@/features/portfolio/types/social-links"
 export const SOCIAL = {
   x: {
     title: "X",
-    handle: "@iamncdai",
-    href: "https://x.com/iamncdai",
+    handle: "@YOSEFLAKEWW",
+    href: "https://x.com/YOSEFLAKEWW",
     sameAs: true,
   },
   github: {
     title: "GitHub",
-    handle: "ncdai",
-    href: "https://github.com/ncdai",
+    handle: "yoseflakew25",
+    href: "https://github.com/yoseflakew25",
     sameAs: true,
   },
   linkedin: {
     title: "LinkedIn",
-    handle: "ncdai",
-    href: "https://linkedin.com/in/ncdai",
+    handle: "yoseflakew",
+    href: "https://www.linkedin.com/in/yoseflakew",
     sameAs: true,
   },
-  // dailydotdev: {
-  //   title: "daily.dev",
-  //   handle: "@ncdai",
-  //   href: "https://app.daily.dev/ncdai",
-  //   sameAs: true,
-  // },
-  discord: {
-    title: "Discord",
-    handle: "ncdai",
-    href: "https://discord.com/users/1186630645443739651",
-  },
-  youtube: {
-    title: "YouTube",
-    handle: "@ncdai",
-    href: "https://www.youtube.com/@ncdai",
+  telegram: {
+    title: "Telegram",
+    handle: "@Josscy",
+    href: "https://t.me/Josscy",
     sameAs: true,
   },
 } satisfies Record<string, SocialProfile>
@@ -50,3 +39,6 @@ export type SocialLink = SocialProfile & { name: SocialName }
 export const SOCIAL_LINKS: SocialLink[] = (
   Object.entries(SOCIAL) as [SocialName, SocialProfile][]
 ).map(([name, profile]) => ({ name, ...profile }))
+
+/** Public résumé PDF served from `/public/resume`. */
+export const RESUME_URL = "/resume/yosef-lakew-resume.pdf"

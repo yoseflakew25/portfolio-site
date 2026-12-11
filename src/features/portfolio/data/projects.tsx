@@ -1,158 +1,110 @@
-import { ChanhDaiMark } from "@/components/chanhdai-mark"
-import {
-  QuaricIcon,
-  ReactWheelPickerIcon,
-  ZaDarkIcon,
-} from "@/components/icons"
-
 import type { Project } from "../types/projects"
 
 export const PROJECTS: Project[] = [
   {
-    id: "react-wheel-picker",
-    title: "React Wheel Picker",
+    id: "apptus",
+    title: "Apptus",
     period: {
-      start: "05.2025",
+      start: "01.2026",
     },
-    link: "https://react-wheel-picker.chanhdai.com",
+    link: "https://github.com/yoseflakew25",
     skills: [
-      "Open Source",
-      "React",
-      "TypeScript",
-      "Monorepo",
-      "Turborepo",
-      "pnpm-workspace",
-      "Package Publishing",
-      "NPM Registry",
-      "GitHub Actions",
+      "Full-Stack",
+      "AI",
+      "Next.js",
+      "Applicant Selection",
+      "Human-in-the-loop",
     ],
-    description: `iOS-like wheel picker for React with smooth inertia scrolling and infinite loop support. / Backed by [▲ Vercel OSS Program](https://vercel.com/blog/summer-2025-oss-program#react-wheel-picker)
-- Natural touch scrolling with smooth inertia, mouse drag and scroll for desktop
-- Infinite loop scrolling
-- Unstyled core for complete style customization
-- Full keyboard navigation and type-ahead search
-`,
-    icon: <ReactWheelPickerIcon />,
+    description: `Human-governed, AI-powered applicant selection platform for incubators, accelerators, launchpads, and grant programs.
+- Organizations define the opportunity and ideal candidate, then build the application form from their own questions or AI-suggested ones.
+- Rubric-based evaluation scores and ranks every submission on arrival, with evidence-linked scores forming a full audit trail.
+- Public and invitation-only application links, live applicant-pool analytics, and on-demand initial due diligence.
+- Human-in-the-loop decision workflow: reviewers make every final call; AI drafts outcome emails only after sign-off.`,
     isExpanded: true,
   },
   {
-    id: "chanhdaidotcom",
-    title: "chanhdai.com",
+    id: "yuba",
+    title: "Yuba",
     period: {
-      start: "01.2025",
+      start: "11.2025",
+      end: "04.2026",
     },
-    link: "https://github.com/ncdai/chanhdai.com",
+    link: "https://yoseflakew.com",
     skills: [
-      "Open Source",
-      "Next.js 16",
-      "Tailwind CSS v4",
-      "Radix UI",
-      "Base UI",
-      "Motion",
+      "Next.js",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Tailwind CSS",
       "shadcn/ui",
-      "shadcn registry",
-      "Vercel",
+      "AI",
     ],
-    description: "A pixel-perfect dev portfolio and shadcn registry.",
-    icon: <ChanhDaiMark />,
+    description: `AI-powered operating system for venture building in Africa — guiding founders from ambiguous ideas to validated startups.
+- Problem Discovery, Value Proposition Design, MVP & Business Model Development, and Market Validation modules.
+- Evidence-backed workflows for interviews, validation reports, BMC/PRD generation, and go-to-market tracking.`,
+    isExpanded: true,
   },
   {
-    id: "quaricdotcom",
-    title: "quaric.com",
+    id: "eskalate",
+    title: "Eskalate",
     period: {
-      start: "03.2024",
-      end: "07.2025",
+      start: "10.2023",
+      end: "11.2024",
     },
-    link: "https://quaric.com",
+    link: "https://eskalate.io",
+    skills: ["Next.js", "Go", "MongoDB", "Tailwind CSS", "Talent Platform"],
+    description: `Talent and project delivery platform backed by the A2SV training backbone — connecting companies with Africa's top AI-ready software developers.
+- Talent outsourcing, dedicated project delivery pods, and AI data & evaluation staffing.`,
+  },
+  {
+    id: "akil",
+    title: "Akil",
+    period: {
+      start: "12.2024",
+      end: "10.2025",
+    },
+    link: "https://akilconnect.org",
+    skills: ["Next.js", "Go", "MongoDB", "Tailwind CSS", "Recruitment"],
+    description: `Unified opportunity discovery and talent recruitment platform for organizations and young African talent.
+- AI-assisted opportunity posting, application management, smart matching, and real-time tracking.`,
+  },
+  {
+    id: "dicdo",
+    title: "DICDO",
+    period: {
+      start: "01.2024",
+    },
+    link: "https://dicdodd-landing-page.vercel.app",
+    skills: ["Next.js", "Tailwind CSS", "NGO", "Landing Page"],
+    description: `Landing site for Dire Integrated Community Development Organization — programs, impact metrics, stories, partners, donations, and contact.`,
+  },
+  {
+    id: "ordo",
+    title: "Ordo",
+    period: {
+      start: "01.2023",
+    },
+    link: "https://github.com/yoseflakew25",
     skills: [
-      "Company Project",
-      "Next.js 15",
-      "Tailwind CSS v3",
-      "shadcn/ui",
-      "Strapi 5",
-      "VNPAY-QR",
-      "Docker",
-      "Docker Compose",
-      "NGINX",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Convex",
+      "Tailwind CSS",
+      "Productivity",
     ],
-    icon: <QuaricIcon />,
+    description: `All-in-one personal productivity workspace — notes, tasks, habits, and Notion-style databases.
+- BlockNote editor, Kanban board, habit streaks, ⌘K search, OTP auth, and public note publishing.`,
   },
   {
-    id: "zadark",
-    title: "ZaDark",
+    id: "qr-code-generator",
+    title: "QR Code Generator",
     period: {
-      start: "01.2022",
+      start: "01.2023",
     },
-    link: "https://zadark.com",
-    skills: [
-      "Pet Project",
-      "Open Source",
-      "Browser Extension",
-      "CLI",
-      "Docusaurus 3",
-    ],
-    description: `ZaDark adds Dark Mode, anti-peeking, customizable fonts, backgrounds, and more to Zalo Web and PC.
-- Earned 10M+ VND in net sales from a paid Safari Extension*
-- 80k+ downloads on SourceForge* (awarded Community Leader badge by SourceForge)
-- 30k+ active users via Chrome Web Store*
-- Bronze Medal — 10th Design, Manufacturing, and Application Award 2022
-
-<p class="text-muted-foreground">* Peak metrics.</p>
-`,
-    icon: <ZaDarkIcon />,
-  },
-  {
-    id: "penphy",
-    title: "Penphy",
-    period: {
-      start: "01.2019",
-      end: "08.2019",
-    },
-    link: "https://www.youtube.com/watch?v=EdU7rUO-UA4",
-    skills: ["Startup Project", "JavaScript", "React Native"],
-    description: "2nd Prize — Business Startup Competition 2019",
-  },
-  {
-    id: "unlimitedstudy",
-    title: "UnlimitedStudy",
-    period: {
-      start: "01.2017",
-      end: "08.2018",
-    },
-    link: "https://muctim.tuoitre.vn/cong-cu-ho-tro-viec-day-va-hoc-55107.htm",
-    skills: [
-      "National Competition",
-      "Creative Software",
-      "PHP",
-      "Laravel 4",
-      "MySQL",
-      "jQuery",
-      "Bootstrap 3",
-    ],
-    description: `UnlimitedStudy is a website that provides teaching and learning support tools for teachers and students.
-- 3rd Prize — National Science and Engineering Fair 2018 (ViSEF)
-- 3rd Prize — National Young Informatics Contest 2018
-- Reached 7k+ users, mainly high school students in Can Tho City
-- Pilot implemented in high schools across Can Tho City with English quizzes, supervised by English subject specialists from the Can Tho City Department of Education and Training`,
-  },
-  {
-    id: "study-english",
-    title: "Study English",
-    period: {
-      start: "11.2016",
-      end: "12.2017",
-    },
-    link: "https://www.youtube.com/watch?v=OYgugvjqU4A",
-    skills: [
-      "National Competition",
-      "Creative Software",
-      "PHP",
-      "Laravel 4",
-      "MySQL",
-    ],
-    description: `Study English is a free, mobile-friendly website for high school English learning, offering vocabulary, quizzes, listening practice, and more.
-- Consolation Prize — National Youth and Children’s Creativity Contest 2016
-- 1st Prize — Can Tho City Youth and Children’s Creativity Contest 2016
-- Consolation Prize — Can Tho City Young Informatics Contest 2016`,
+    link: "https://qr-code-generator-two-henna.vercel.app",
+    skills: ["React", "Next.js", "Tailwind CSS", "Open Source"],
+    description:
+      "Free, open-source QR code generator (web + Chrome extension). Generate, download, and share instantly — no sign-up, no tracking.",
   },
 ]
