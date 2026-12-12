@@ -44,3 +44,5 @@ next-env.d.ts
 # ncdai
 .ncdai
 config.bat
+.env
+.env.*
