@@ -10,7 +10,7 @@ Personal portfolio for [Yosef Lakew](https://yoseflakew.com) — full-stack engi
 - **TypeScript**, Tailwind CSS v4, shadcn/ui
 - **MDX** for blog and component docs
 - **Vitest**, pnpm (`tsx` for registry build scripts; Bun optional for capture scripts)
-- Deployed on **Vercel**
+- Deployed on **Netlify** ([yoseflakew.com](https://yoseflakew.com))
 
 ## What’s included
 
@@ -48,7 +48,7 @@ More detail: [DEVELOPMENT.md](./DEVELOPMENT.md).
 
 ## Deploy
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for Vercel setup, required env vars (`NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_GEMINI_API_KEY`, optional `GITHUB_API_TOKEN`), custom domain, and a post-deploy checklist.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for linking Netlify to `yoseflakew25/portfolio-site`, env vars, and post-deploy checks.
 
 ## Project layout
 

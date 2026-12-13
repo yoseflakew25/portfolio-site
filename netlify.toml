@@ -1,0 +1,13 @@
+# https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/
+# OpenNext adapter is applied automatically for Next.js 13.5+ (no plugin pin).
+
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # pnpm on Netlify: https://docs.netlify.com/snippets/frameworks/nextjs-pnpm-support/
+  PNPM_FLAGS = "--shamefully-hoist"
+  # Skip git hooks during CI install
+  HUSKY = "0"

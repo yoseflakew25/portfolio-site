@@ -4,9 +4,9 @@ import { USER } from "@/features/portfolio/data/user"
 import packageJson from "../../package.json"
 
 /**
- * Reads the Vercel deployment environment variables, which are server-side
- * only — do not import this from a client component. Set them in `.env.local`
- * to exercise the non-development rendering.
+ * Reads deployment metadata (Vercel or Netlify), which is server-side only —
+ * do not import this from a client component. Set vars in `.env.local` to
+ * preview non-development rendering locally.
  */
 
 const SHORT_SHA_LENGTH = 7
@@ -38,14 +38,27 @@ const BUILD_DATE = dateFormatter.format(
 
 function resolveEnvironment(): BuildEnvironment {
   const vercelEnv = process.env.VERCEL_ENV
-  return vercelEnv === "production" || vercelEnv === "preview"
-    ? vercelEnv
-    : "development"
+  if (vercelEnv === "production" || vercelEnv === "preview") {
+    return vercelEnv
+  }
+
+  const netlifyContext = process.env.CONTEXT
+  if (netlifyContext === "production") {
+    return "production"
+  }
+  if (
+    netlifyContext === "deploy-preview" ||
+    netlifyContext === "branch-deploy"
+  ) {
+    return "preview"
+  }
+
+  return "development"
 }
 
 export function getBuildInfo(): BuildInfo {
   const environment = resolveEnvironment()
-  const commitSha = process.env.VERCEL_GIT_COMMIT_SHA
+  const commitSha = process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.COMMIT_REF
 
   return {
     commitShortSha: commitSha?.slice(0, SHORT_SHA_LENGTH) ?? null,
