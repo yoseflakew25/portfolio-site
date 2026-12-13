@@ -16,7 +16,7 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
   const website = experience.companyWebsite
   const previewSrc = website
     ? getLinkPreviewImageUrl(website, experience.previewImage)
-    : null
+    : (experience.previewImage ?? null)
   const hostname = website ? getHostname(website) : null
 
   return (
@@ -43,7 +43,7 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
               />
             ) : (
               (experience.companyIcon ?? (
-                <span className="flex size-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+                <span className="flex size-2 rounded-full bg-border dark:bg-muted-foreground/45" />
               ))
             )}
           </div>

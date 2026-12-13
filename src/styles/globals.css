@@ -181,7 +181,7 @@
 }
 
 @utility dot-grid {
-  @apply [--pattern-foreground:var(--foreground)]/8 dark:[--pattern-foreground:var(--foreground)]/10;
+  @apply [--pattern-foreground:var(--foreground)]/8 dark:[--pattern-foreground:var(--foreground)]/7;
   @apply bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[8px_8px];
 }
 
@@ -360,35 +360,50 @@
 }
 
 .dark {
-  /* Rotli — dark. Warm espresso paper. */
-  --p-ground: #241d18;
-  --p-surface: #2e2620;
-  --p-surface-2: #392f28;
-  --p-tint: #3e332b;
-  --p-text: #f1e7da;
-  --p-muted: #b7a593;
-  --p-border: #4b3c31;
-  --p-accent: #c97e62;
-  --p-accent-ink: #d99579;
-  --p-on-accent: #241d18;
+  /* Rotli — dark. Deep espresso with clearer elevation + warmer highlights. */
+  --p-ground: #14110f;
+  --p-surface: #1e1916;
+  --p-surface-2: #2a231e;
+  --p-tint: #3a2f27;
+  --p-text: #f4ebe1;
+  --p-muted: #b9a89a;
+  --p-border: #3f342c;
+  --p-accent: #d99274;
+  --p-accent-ink: #e6b098;
+  --p-on-accent: #1a1410;
 
-  --accent-muted: color-mix(in oklab, var(--accent) 50%, transparent);
+  --card: color-mix(in oklab, var(--p-surface) 92%, var(--p-tint));
+  --popover: color-mix(in oklab, var(--p-surface) 88%, var(--p-tint));
+  --ring: color-mix(in oklab, var(--p-border), var(--p-accent) 28%);
+  --input: color-mix(in oklab, var(--p-border) 80%, var(--p-surface-2));
+  --border-strong: color-mix(in oklab, var(--p-border), var(--p-text) 14%);
+  --line: color-mix(in oklab, var(--p-border) 72%, transparent);
 
-  --success: #a9b78f;
-  --destructive: #e58b8b;
+  --accent-muted: color-mix(in oklab, var(--p-accent) 22%, transparent);
 
-  --code-number: color-mix(in oklab, var(--foreground) 36%, transparent);
-  --code-highlight: color-mix(in oklab, var(--p-accent) 14%, transparent);
+  --success: #b4c49a;
+  --destructive: #ef9a9a;
 
-  --selection: color-mix(in oklab, var(--p-tint), var(--p-accent) 22%);
+  --code: color-mix(in oklab, var(--p-surface) 70%, #000);
+  --code-number: color-mix(in oklab, var(--foreground) 42%, transparent);
+  --code-highlight: color-mix(in oklab, var(--p-accent) 18%, transparent);
+
+  --selection: color-mix(in oklab, var(--p-tint), var(--p-accent) 28%);
   --selection-foreground: var(--p-text);
 
+  --sidebar: var(--p-surface);
+  --sidebar-accent: var(--p-surface-2);
+  --sidebar-border: var(--p-border);
+
+  --chart-grid: color-mix(in oklab, var(--border) 40%, var(--background));
+  --chart-ring-background: color-mix(in oklab, var(--border) 36%, transparent);
+
   /* Daikanoid — hex because p5 1.x cannot parse oklch() */
-  --dk-background: #241d18;
-  --dk-foreground: #f1e7da;
-  --dk-muted-foreground: #b7a593;
-  --dk-brick: #c97e62;
-  --dk-brick-highlight: rgba(255, 255, 255, 0.25);
+  --dk-background: #14110f;
+  --dk-foreground: #f4ebe1;
+  --dk-muted-foreground: #b9a89a;
+  --dk-brick: #d99274;
+  --dk-brick-highlight: rgba(255, 255, 255, 0.22);
   --dk-brick-shadow: #8f4e37;
 }
 
@@ -411,6 +426,28 @@
     text-rendering: optimizeLegibility;
   }
 
+  .dark body {
+    background-image:
+      radial-gradient(
+        ellipse 90% 55% at 50% -18%,
+        color-mix(in oklab, var(--p-accent) 14%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 100% 0%,
+        color-mix(in oklab, var(--p-tint) 35%, transparent),
+        transparent 55%
+      );
+    background-attachment: fixed;
+  }
+
+  .dark .shadow-xs,
+  .dark .shadow-sm,
+  .dark .shadow-md,
+  .dark .shadow-lg {
+    --tw-shadow-color: color-mix(in oklab, #000 55%, var(--p-accent) 8%);
+  }
+
   /* Custom scrollbar styling. Thanks @shadcn-ui */
   ::-webkit-scrollbar {
     width: 5px;
@@ -422,9 +459,16 @@
     background: var(--border);
     border-radius: 5px;
   }
+  .dark ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--border) 80%, var(--p-accent) 8%);
+  }
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
+  }
+  .dark * {
+    scrollbar-color: color-mix(in oklab, var(--border) 80%, var(--p-accent) 8%)
+      transparent;
   }
 
   [id] {

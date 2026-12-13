@@ -19,7 +19,7 @@ export const LICENSE = {
 
 export const META_THEME_COLORS = {
   light: "#f8f2e9",
-  dark: "#241d18",
+  dark: "#14110f",
 }
 
 export const MAIN_NAV: NavItem<Route>[] = [

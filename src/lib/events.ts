@@ -39,8 +39,8 @@ export type Event = z.infer<typeof eventSchema>
 
 export function trackEvent(input: Event) {
   const event = eventSchema.parse(input)
-  if (event) {
-    console.log("trackEvent:", event)
-    op.track(event.name, event.properties)
+  if (!process.env.NEXT_PUBLIC_OPENPANEL_CLIENT_ID?.trim()) {
+    return
   }
+  op.track(event.name, event.properties)
 }

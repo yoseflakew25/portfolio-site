@@ -9,7 +9,7 @@ export function SiteBottomNav() {
   return (
     <div
       className={cn(
-        "fixed! bottom-[calc(--spacing(2)+env(safe-area-inset-bottom,0))] left-1/2 z-50 flex w-fit -translate-x-1/2 items-center rounded-xl bg-popover py-1 pr-1 pl-2.5 shadow-md ring ring-foreground/10 sm:hidden dark:ring-foreground/20"
+        "fixed! bottom-[calc(--spacing(2)+env(safe-area-inset-bottom,0))] left-1/2 z-50 flex w-fit -translate-x-1/2 items-center rounded-xl bg-popover/95 py-1 pr-1 pl-2.5 shadow-md ring ring-foreground/10 backdrop-blur-md sm:hidden dark:bg-popover/90 dark:shadow-black/40 dark:ring-foreground/15"
       )}
     >
       <NavMobile items={MOBILE_NAV} />

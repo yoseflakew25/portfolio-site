@@ -7,6 +7,9 @@ import { SiteHeader } from "@/components/site-header"
 const ScrollLineCar = dynamic(() =>
   import("@/components/scroll-line-car").then((mod) => mod.ScrollLineCar)
 )
+const PortfolioChat = dynamic(() =>
+  import("@/components/portfolio-chat").then((mod) => mod.PortfolioChat)
+)
 const ScrollToTop = dynamic(() =>
   import("@/components/scroll-to-top").then((mod) => mod.ScrollToTop)
 )
@@ -31,6 +34,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="bg-background pb-[env(safe-area-inset-bottom,0)]" />
       </div>
       <SiteBottomNav />
+      <PortfolioChat />
       <ScrollToTop />
     </div>
   )

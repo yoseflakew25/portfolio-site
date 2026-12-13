@@ -20,8 +20,7 @@ type HoverMediaPreviewProps = {
 }
 
 /**
- * Desktop hover layer: dimmed row already handled by children; this mounts the
- * floating media card (with zigzag footer) that tracks the pointer vertically.
+ * Desktop hover layer: floating screenshot that tracks the pointer vertically.
  */
 export function HoverMediaPreview({
   src,
@@ -94,7 +93,7 @@ function HoverMediaCard({
   return (
     <div
       className={cn(
-        "pointer-events-none absolute left-[38%] z-30 w-[min(17.5rem,52%)] origin-left -translate-y-1/2",
+        "pointer-events-none absolute left-[28%] z-30 w-[min(26rem,72%)] origin-left -translate-y-1/2",
         "transition-[opacity,transform,top] duration-200 ease-out",
         visible
           ? "translate-x-0 scale-100 opacity-100"
@@ -103,51 +102,19 @@ function HoverMediaCard({
       style={{ top: y }}
       aria-hidden={!visible}
     >
-      <div
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
         className={cn(
-          "overflow-hidden rounded-xl bg-background shadow-[0_18px_50px_-12px_rgba(60,40,20,0.35)]",
-          "ring-1 ring-foreground/10"
+          "block h-auto w-full rounded-lg object-contain object-top",
+          "drop-shadow-[0_20px_40px_rgba(20,12,8,0.28)] dark:drop-shadow-[0_24px_48px_rgba(0,0,0,0.55)]",
+          "transition-opacity duration-300",
+          loaded ? "opacity-100" : "opacity-0"
         )}
-      >
-        <div className="relative aspect-16/10 bg-[color-mix(in_oklab,var(--p-accent)_8%,var(--background))]">
-          {}
-          <img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            decoding="async"
-            onLoad={() => setLoaded(true)}
-            className={cn(
-              "size-full object-cover object-top transition-opacity duration-300",
-              loaded ? "opacity-100" : "opacity-0"
-            )}
-          />
-        </div>
-        <ZigzagEdge />
-      </div>
+      />
     </div>
-  )
-}
-
-/** Terracotta sawtooth strip along the card footer — matches the reference UI. */
-function ZigzagEdge() {
-  const pattern = encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="8" viewBox="0 0 10 8">
-      <path d="M0 0 H10 V2 L5 7 L0 2 Z" fill="#f8f2e9"/>
-      <path d="M0 2 L5 7 L10 2" fill="none" stroke="#c97e62" stroke-width="1.25" stroke-linejoin="miter"/>
-    </svg>`
-  )
-
-  return (
-    <div
-      className="h-2 w-full bg-[#f8f2e9]"
-      style={{
-        backgroundImage: `url("data:image/svg+xml,${pattern}")`,
-        backgroundRepeat: "repeat-x",
-        backgroundPosition: "bottom",
-        backgroundSize: "10px 8px",
-      }}
-      aria-hidden
-    />
   )
 }

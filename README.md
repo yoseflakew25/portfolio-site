@@ -9,7 +9,7 @@ Personal portfolio for [Yosef Lakew](https://yoseflakew.com) — full-stack engi
 - **Next.js 16** (App Router) + React 19
 - **TypeScript**, Tailwind CSS v4, shadcn/ui
 - **MDX** for blog and component docs
-- **Vitest**, pnpm (Bun for registry scripts)
+- **Vitest**, pnpm (`tsx` for registry build scripts; Bun optional for capture scripts)
 - Deployed on **Vercel**
 
 ## What’s included
@@ -45,6 +45,10 @@ Open the app at the URL from `.env.local` (`NEXT_PUBLIC_APP_URL`, typically `htt
 | `pnpm registry:build` | Rebuild the shadcn registry |
 
 More detail: [DEVELOPMENT.md](./DEVELOPMENT.md).
+
+## Deploy
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for Vercel setup, required env vars (`NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_GEMINI_API_KEY`, optional `GITHUB_API_TOKEN`), custom domain, and a post-deploy checklist.
 
 ## Project layout
 

@@ -9,6 +9,7 @@ export const EXPERIENCES: Experience[] = [
     companyWebsite: "https://www.pier5studios.com/",
     location: "Remote",
     locationType: "Remote",
+    previewImage: "/images/projects/pier-5-studios.png",
     positions: [
       {
         id: "pier-5-studios-1",
@@ -29,8 +30,10 @@ export const EXPERIENCES: Experience[] = [
   {
     id: "yuba",
     companyName: "Yuba",
-    location: "Addis Ababa, Ethiopia",
-    locationType: "On-site",
+    companyWebsite: "https://www.yubanow.com/",
+    location: "Remote",
+    locationType: "Remote",
+    previewImage: "/images/projects/yuba.png",
     positions: [
       {
         id: "yuba-1",
@@ -64,8 +67,9 @@ export const EXPERIENCES: Experience[] = [
     id: "akil",
     companyName: "Akil (by A2SV)",
     companyWebsite: "https://akilconnect.org",
-    location: "Addis Ababa, Ethiopia",
-    locationType: "On-site",
+    location: "Remote",
+    locationType: "Remote",
+    previewImage: "/images/projects/akil.png",
     positions: [
       {
         id: "akil-1",
@@ -101,6 +105,7 @@ export const EXPERIENCES: Experience[] = [
     companyWebsite: "https://eskalate.io",
     location: "Addis Ababa, Ethiopia",
     locationType: "On-site",
+    previewImage: "/images/projects/eskalate.png",
     positions: [
       {
         id: "eskalate-1",
