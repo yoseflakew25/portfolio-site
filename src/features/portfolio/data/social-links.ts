@@ -20,8 +20,8 @@ export const SOCIAL = {
   },
   linkedin: {
     title: "LinkedIn",
-    handle: "yoseflakew",
-    href: "https://www.linkedin.com/in/yoseflakew",
+    handle: "yosef-lakeww",
+    href: "https://www.linkedin.com/in/yosef-lakeww/",
     sameAs: true,
   },
   telegram: {

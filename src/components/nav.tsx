@@ -21,19 +21,24 @@ export function Nav({
       data-active-id={activeId}
       className={cn("flex items-center gap-4", className)}
     >
-      {items.map(({ title, href }) => {
-        const isActive = exactMatch
-          ? activeId === href
-          : activeId === href ||
-            (href === "/" // Home page
-              ? ["/", "/index"].includes(activeId || "")
-              : activeId?.startsWith(href))
+      {items.map(({ title, href, external }) => {
+        const isActive = external
+          ? false
+          : exactMatch
+            ? activeId === href
+            : activeId === href ||
+              (href === "/" // Home page
+                ? ["/", "/index"].includes(activeId || "")
+                : activeId?.startsWith(href))
 
         return (
           <NavItem
             key={href}
             href={href}
             aria-current={isActive ? "page" : undefined}
+            {...(external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
           >
             {title}
           </NavItem>

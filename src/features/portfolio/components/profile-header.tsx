@@ -60,7 +60,7 @@ export function ProfileHeader() {
       <div className="flex flex-col">
         <div className="z-1 mt-auto border-t border-line">
           <div className="flex -translate-x-px items-center gap-2 pl-4">
-            <h1 className="-translate-y-px text-[2rem]/none font-medium tracking-tight">
+            <h1 className="-translate-y-px font-heading text-[2rem]/none font-semibold tracking-tight">
               {USER.displayName}
             </h1>
 
@@ -73,7 +73,7 @@ export function ProfileHeader() {
             )}
           </div>
 
-          <FlipSentences className="h-12.5 border-t border-line py-1 pl-4 sm:h-9">
+          <FlipSentences className="min-h-12.5 border-t border-line px-4 py-1.5 sm:min-h-9">
             {USER.flipSentences}
           </FlipSentences>
         </div>

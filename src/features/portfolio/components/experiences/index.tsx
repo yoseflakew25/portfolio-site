@@ -18,7 +18,7 @@ import type { Experience } from "@/features/portfolio/types/experiences"
 import { ExperienceItem } from "./experience-item"
 
 const ID = "experience"
-const MAX = 3
+const MAX = 4
 
 export function Experiences() {
   return (

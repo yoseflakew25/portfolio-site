@@ -31,8 +31,10 @@ export function ProjectItem({
   const { start, end } = project.period
   const isOngoing = !end
   const isSinglePeriod = end === start
-  const previewSrc = getLinkPreviewImageUrl(project.link, project.previewImage)
-  const hostname = getHostname(project.link)
+  const previewSrc = project.link
+    ? getLinkPreviewImageUrl(project.link, project.previewImage)
+    : (project.previewImage ?? null)
+  const hostname = project.link ? getHostname(project.link) : null
 
   return (
     <Collapsible className={className} defaultOpen={project.isExpanded}>
@@ -44,7 +46,7 @@ export function ProjectItem({
 
           <div className="flex flex-1 items-center gap-2 border-l border-dashed border-line p-4">
             <div className="flex-1">
-              <h3 className="mb-1 leading-snug font-medium text-balance">
+              <h3 className="mb-1 font-heading leading-snug font-semibold tracking-tight text-balance">
                 <CollapsibleTrigger className="text-left">
                   <span className="absolute inset-0" aria-hidden />
                   {project.title}
@@ -72,16 +74,18 @@ export function ProjectItem({
               </dl>
             </div>
 
-            <a
-              className="relative z-1 mr-1 flex max-w-40 shrink-0 items-center gap-1 text-sm text-muted-foreground opacity-0 transition-[opacity,color] group-hover/project:opacity-100 hover:text-foreground pointer-coarse:opacity-100"
-              href={addQueryParams(project.link, UTM_PARAMS)}
-              target="_blank"
-              rel="noopener"
-            >
-              <span className="truncate">{hostname ?? "Open"}</span>
-              <ArrowUpRightIcon className="size-3.5 shrink-0" />
-              <span className="sr-only">Open project</span>
-            </a>
+            {project.link ? (
+              <a
+                className="relative z-1 mr-1 flex max-w-40 shrink-0 items-center gap-1 text-sm text-muted-foreground opacity-0 transition-[opacity,color] group-focus-within/project:opacity-100 group-hover/project:opacity-100 hover:text-foreground focus-visible:opacity-100 pointer-coarse:opacity-100"
+                href={addQueryParams(project.link, UTM_PARAMS)}
+                target="_blank"
+                rel="noopener"
+              >
+                <span className="truncate">{hostname ?? "Open"}</span>
+                <ArrowUpRightIcon className="size-3.5 shrink-0" />
+                <span className="sr-only">Open project</span>
+              </a>
+            ) : null}
 
             <div className="relative z-1 shrink-0 text-muted-foreground [&_svg]:size-4">
               <CollapsibleChevronsUpDownIcon duration={0.15} />

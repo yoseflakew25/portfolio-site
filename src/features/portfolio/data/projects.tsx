@@ -7,7 +7,6 @@ export const PROJECTS: Project[] = [
     period: {
       start: "01.2026",
     },
-    link: "https://github.com/yoseflakew25",
     skills: [
       "Full-Stack",
       "AI",
@@ -29,7 +28,6 @@ export const PROJECTS: Project[] = [
       start: "11.2025",
       end: "04.2026",
     },
-    link: "https://yoseflakew.com",
     skills: [
       "Next.js",
       "Python",
@@ -84,7 +82,6 @@ export const PROJECTS: Project[] = [
     period: {
       start: "01.2023",
     },
-    link: "https://github.com/yoseflakew25",
     skills: [
       "Next.js",
       "React",

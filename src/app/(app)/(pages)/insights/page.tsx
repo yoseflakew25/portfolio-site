@@ -1,9 +1,8 @@
 import { Suspense } from "react"
-import type { Metadata } from "next"
 import { differenceInCalendarDays, parseISO } from "date-fns"
 
-import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import {
   PageHeading,
   PageHeadingDescription,
@@ -24,31 +23,11 @@ const title = "Insights"
 const description =
   "The code is public, and so are the numbers. Visitors, sessions, and views, compared with the previous period."
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/insights",
-  },
-  openGraph: {
-    url: "/insights",
-    type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
-    images: [ogImage],
-  },
-}
+  path: "/insights",
+})
 
 export default function InsightsPage() {
   return (

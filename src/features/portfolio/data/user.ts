@@ -7,45 +7,38 @@ export const USER: User = {
   username: "yoseflakew25",
   gender: "male",
   pronouns: "he/him",
-  bio: "Full-stack engineer building production systems worldwide.",
+  bio: "Full-stack engineer building production systems worldwide. I ship fast, optimize relentlessly, and thrive in cross-functional teams.",
   flipSentences: [
     "Full-stack engineer building production systems worldwide.",
     "I ship fast and optimize relentlessly.",
-    "UI/UX-minded engineer.",
-    "Based in Addis Ababa, Ethiopia.",
+    "I thrive in cross-functional product teams.",
   ],
   address: "Addis Ababa, Ethiopia",
   phoneNumberB64: "KzI1MTk0MTEyMTk0NA==", // +251941121944
   emailB64: "eW9zZWZsYWtld2RldkBnbWFpbC5jb20=", // yoseflakewdev@gmail.com
   website: "https://yoseflakew.com",
-  jobTitle: "Full-Stack Engineer",
+  jobTitle: "Software Engineer",
   jobs: [
     {
-      title: "Full-Stack Engineer",
-      company: "Yuba",
-      website: "https://yoseflakew.com",
-      experienceId: "yuba",
-    },
-    {
-      title: "Lead Full-Stack Developer",
-      company: "Akil (by A2SV)",
-      website: "https://akilconnect.org",
-      experienceId: "akil",
+      title: "Software Engineer",
+      company: "Pier 5 Studios",
+      website: "https://www.pier5studios.com/",
+      experienceId: "pier-5-studios",
     },
   ],
   about: `- I'm Yosef Lakew — a Full-Stack Engineer and UI/UX-minded builder with experience shipping production platforms across venture building, talent, and NGO work.
 - Passionate about tools that are user-friendly, simple, and delightful — from AI-assisted workflows to polished product UIs.
-- Stats from shipped work: 5+ companies, 2K+ users, 6+ production projects.
+- Stats from shipped work: 4 companies, 2K+ users, 6+ production projects.
 `,
-  avatar: "https://avatars.githubusercontent.com/u/80267669?v=4",
-  avatarSketch: "https://avatars.githubusercontent.com/u/80267669?v=4",
+  avatar: "/images/yosef-lakew.jpg",
+  avatarSketch: "/images/yosef-lakew.jpg",
   avatarVariants: {
-    lightOff: "https://avatars.githubusercontent.com/u/80267669?v=4",
-    lightOn: "https://avatars.githubusercontent.com/u/80267669?v=4",
-    darkOff: "https://avatars.githubusercontent.com/u/80267669?v=4",
-    darkOn: "https://avatars.githubusercontent.com/u/80267669?v=4",
+    lightOff: "/images/yosef-lakew.jpg",
+    lightOn: "/images/yosef-lakew.jpg",
+    darkOff: "/images/yosef-lakew.jpg",
+    darkOn: "/images/yosef-lakew.jpg",
   },
-  ogImage: "https://avatars.githubusercontent.com/u/80267669?v=4",
+  ogImage: "/images/yosef-lakew.jpg",
   namePronunciationUrl: "",
   timeZone: "Africa/Addis_Ababa",
   keywords: [
@@ -54,10 +47,16 @@ export const USER: User = {
     "yoseflakew25",
     "yoseflakewdev",
     "full-stack engineer",
+    "software engineer",
     "addis ababa",
+    "ethiopia",
     "a2sv",
     "next.js",
+    "typescript",
+    "react",
     "fastapi",
+    "pier 5 studios",
+    "portfolio",
   ],
   dateCreated: "2024-01-01",
 }

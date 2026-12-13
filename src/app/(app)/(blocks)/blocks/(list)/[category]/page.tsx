@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import type { CollectionPage, WithContext } from "schema-dts"
 
 import { blockCategories } from "@/config/registry"
-import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/utils"
 import { BlockList } from "@/features/blocks/components/block-list"
 import { getBlocks } from "@/features/blocks/data/blocks"
@@ -29,35 +29,11 @@ export async function generateMetadata({
     return {}
   }
 
-  const title = item.title
-  const description = item.description
-
-  const categoryUrl = `/blocks/${item.name}`
-  const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: categoryUrl,
-    },
-    openGraph: {
-      url: categoryUrl,
-      type: "website",
-      images: {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: X_HANDLE,
-      creator: X_HANDLE,
-      images: [ogImage],
-    },
-  }
+  return createPageMetadata({
+    title: item.title,
+    description: item.description,
+    path: `/blocks/${item.name}`,
+  })
 }
 
 function getCollectionPageJsonLd(

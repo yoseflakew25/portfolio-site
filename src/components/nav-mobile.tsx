@@ -44,11 +44,12 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
       >
         <div className="flex flex-col">
           {items.map((link) => {
-            const isActive =
-              pathname === link.href ||
-              (link.href === "/" // Home page
-                ? ["/", "/index"].includes(pathname || "")
-                : pathname?.startsWith(link.href))
+            const isActive = link.external
+              ? false
+              : pathname === link.href ||
+                (link.href === "/" // Home page
+                  ? ["/", "/index"].includes(pathname || "")
+                  : pathname?.startsWith(link.href))
 
             return (
               <Link
@@ -57,6 +58,9 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
                 aria-current={isActive ? "page" : undefined}
                 className="rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent"
                 onClick={() => handleOpenChange(false)}
+                {...(link.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
               >
                 {link.title}
               </Link>

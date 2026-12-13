@@ -6,8 +6,9 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import type { SoftwareSourceCode, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
-import { LICENSE, SOURCE_CODE_GITHUB_URL, X_HANDLE } from "@/config/site"
+import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
@@ -36,6 +37,7 @@ import {
   getDocBySlug,
 } from "@/features/doc/data/documents"
 import type { Doc } from "@/features/doc/types/document"
+import { USER } from "@/features/portfolio/data/user"
 
 export const revalidate = false
 export const dynamic = "force-static"
@@ -58,36 +60,16 @@ export async function generateMetadata({
 
   const { title, description, image, createdAt, updatedAt } = doc.metadata
 
-  const postUrl = `/components/${doc.slug}`
-  const ogImage =
-    image ||
-    `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-  return {
+  return createPageMetadata({
     title,
     description,
-    alternates: {
-      canonical: postUrl,
-    },
-    openGraph: {
-      url: postUrl,
-      type: "article",
-      publishedTime: new Date(createdAt).toISOString(),
-      modifiedTime: new Date(updatedAt).toISOString(),
-      images: {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: X_HANDLE,
-      creator: X_HANDLE,
-      images: [ogImage],
-    },
-  }
+    path: `/components/${doc.slug}`,
+    type: "article",
+    image: image || undefined,
+    publishedTime: new Date(createdAt).toISOString(),
+    modifiedTime: new Date(updatedAt).toISOString(),
+    authors: [USER.displayName],
+  })
 }
 
 function getSoftwareSourceCodeJsonLd(

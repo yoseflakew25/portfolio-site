@@ -1,9 +1,9 @@
-import type { Metadata } from "next"
 import type { ProfilePage, WithContext } from "schema-dts"
 
 import { CARBON_ADS } from "@/config/ads"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import { absoluteUrl, cn } from "@/lib/utils"
 import { FloatingCarbonAds } from "@/components/floating-carbon-ads"
 import { Education } from "@/features/portfolio/components/education"
@@ -17,11 +17,23 @@ import { SocialLinks } from "@/features/portfolio/components/social-links"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { USER } from "@/features/portfolio/data/user"
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
+const homeTitle = `${USER.displayName} – ${USER.jobTitle}`
+
+export const metadata = createPageMetadata({
+  title: homeTitle,
+  absoluteTitle: true,
+  description: USER.bio,
+  path: "/",
+  type: "profile",
+  image: {
+    url: "/opengraph-image",
+    alt: homeTitle,
   },
-}
+  firstName: USER.firstName,
+  lastName: USER.lastName,
+  username: USER.username,
+  gender: USER.gender,
+})
 
 export default function HomePage() {
   return (
@@ -65,9 +77,13 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": absoluteUrl("/"),
+    name: `${USER.displayName} – ${USER.jobTitle}`,
+    description: USER.bio,
+    url: absoluteUrl("/"),
     dateCreated: new Date(USER.dateCreated).toISOString(),
     dateModified: new Date().toISOString(),
     mainEntity: { "@id": JSON_LD_ID.person },
+    about: { "@id": JSON_LD_ID.person },
   }
 }
 

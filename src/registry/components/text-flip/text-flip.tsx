@@ -2,7 +2,7 @@
 
 import { Children, useEffect, useState } from "react"
 import type { Transition, Variants } from "motion/react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -66,11 +66,13 @@ export function TextFlip({
   onIndexChange,
 }: TextFlipProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
+  const shouldReduceMotion = useReducedMotion()
 
   const items = Children.toArray(children)
+  const shouldPlay = play && !shouldReduceMotion && items.length > 1
 
   useEffect(() => {
-    if (!play) return
+    if (!shouldPlay) return
 
     const timer = setInterval(() => {
       setCurrentIndex((prev) => {
@@ -81,7 +83,15 @@ export function TextFlip({
     }, interval * 1000)
 
     return () => clearInterval(timer)
-  }, [play, interval, items.length, onIndexChange])
+  }, [shouldPlay, interval, items.length, onIndexChange])
+
+  if (shouldReduceMotion || items.length <= 1) {
+    return (
+      <Component className={cn("inline-block", className)} aria-live="polite">
+        {items[0]}
+      </Component>
+    )
+  }
 
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -93,6 +103,7 @@ export function TextFlip({
         exit="exit"
         transition={transition}
         variants={variants}
+        aria-live="polite"
       >
         {items[currentIndex]}
       </Component>

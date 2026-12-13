@@ -4,9 +4,31 @@ import type { Experience } from "@/features/portfolio/types/experiences"
 
 export const EXPERIENCES: Experience[] = [
   {
+    id: "pier-5-studios",
+    companyName: "Pier 5 Studios",
+    companyWebsite: "https://www.pier5studios.com/",
+    location: "Remote",
+    locationType: "Remote",
+    positions: [
+      {
+        id: "pier-5-studios-1",
+        title: "Software Engineer",
+        employmentPeriod: {
+          start: "12.2026",
+        },
+        employmentType: "Full-time",
+        icon: <CodeXmlIcon />,
+        description: `- Building and shipping production software at Pier 5 Studios.
+- Working in TypeScript and Next.js with a focus on reliable delivery.`,
+        skills: ["TypeScript", "Next.js", "React"],
+        isExpanded: true,
+      },
+    ],
+    isCurrentEmployer: true,
+  },
+  {
     id: "yuba",
     companyName: "Yuba",
-    companyWebsite: "https://yoseflakew.com",
     location: "Addis Ababa, Ethiopia",
     locationType: "On-site",
     positions: [
@@ -37,7 +59,6 @@ export const EXPERIENCES: Experience[] = [
         isExpanded: true,
       },
     ],
-    isCurrentEmployer: true,
   },
   {
     id: "akil",
@@ -96,7 +117,7 @@ export const EXPERIENCES: Experience[] = [
 - Delivered UI prototypes for 5+ new features, integrating feedback from 20+ beta testers to improve usability and reduce friction before launch.
 - Fostered an inclusive team via 70+ code reviews and 10+ walkthroughs.`,
         skills: ["Next.js", "Go", "MongoDB", "Figma", "GCP", "SSR", "UI/UX"],
-        isExpanded: false,
+        isExpanded: true,
       },
     ],
   },

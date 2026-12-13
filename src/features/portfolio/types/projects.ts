@@ -12,8 +12,8 @@ export type Project = {
     /** End date; leave undefined for "Present". */
     end?: string
   }
-  /** Public URL (site, repository, demo, or video). */
-  link: string
+  /** Public URL (site, repository, demo, or video). Omit when nothing public exists yet. */
+  link?: string
   /**
    * Optional screenshot / cover used by the desktop hover preview.
    * Falls back to `/api/og-preview` for http(s) site links.

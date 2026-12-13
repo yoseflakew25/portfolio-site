@@ -7,9 +7,10 @@ import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { WebSite, WithContext } from "schema-dts"
 
 import { JSON_LD_ID, personJsonLd } from "@/config/json-ld"
-import { META_THEME_COLORS, SITE_INFO, X_HANDLE } from "@/config/site"
+import { META_THEME_COLORS, SITE_INFO } from "@/config/site"
 import { fontVariables } from "@/lib/fonts"
 import { JsonLdScript } from "@/lib/json-ld"
+import { OG_LOCALE, socialTwitter } from "@/lib/seo"
 import { Providers } from "@/components/providers"
 import { USER } from "@/features/portfolio/data/user"
 
@@ -20,7 +21,10 @@ function getWebSiteJsonLd(): WithContext<WebSite> {
     "@id": JSON_LD_ID.website,
     name: SITE_INFO.name,
     url: SITE_INFO.url,
-    author: personJsonLd,
+    description: SITE_INFO.description,
+    inLanguage: "en-US",
+    author: { "@id": JSON_LD_ID.person },
+    publisher: { "@id": JSON_LD_ID.person },
   }
 }
 
@@ -47,60 +51,71 @@ export const metadata: Metadata = {
   },
   description: SITE_INFO.description,
   keywords: SITE_INFO.keywords,
+  applicationName: SITE_INFO.name,
   authors: [
     {
-      name: "ncdai",
+      name: USER.displayName,
       url: SITE_INFO.url,
     },
   ],
-  creator: "ncdai",
+  creator: USER.displayName,
+  publisher: USER.displayName,
+  category: "technology",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": [
+        { url: "/blog/rss", title: `${SITE_INFO.name} Blog` },
+        { url: "/components/rss", title: `${SITE_INFO.name} Components` },
+      ],
+      "text/plain": [{ url: "/llms.txt", title: "LLMs" }],
+    },
+  },
   openGraph: {
     siteName: SITE_INFO.name,
+    title: `${USER.displayName} – ${USER.jobTitle}`,
+    description: SITE_INFO.description,
     url: "/",
     type: "profile",
-    locale: "en_US",
+    locale: OG_LOCALE,
     firstName: USER.firstName,
     lastName: USER.lastName,
     username: USER.username,
     gender: USER.gender,
     images: [
       {
-        url: SITE_INFO.ogImage,
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: SITE_INFO.name,
+        alt: `${USER.displayName} – ${USER.jobTitle}`,
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
-    images: [SITE_INFO.ogImage],
+  twitter: socialTwitter({
+    title: `${USER.displayName} – ${USER.jobTitle}`,
+    description: SITE_INFO.description,
+    images: ["/twitter-image"],
+  }),
+  appleWebApp: {
+    capable: true,
+    title: SITE_INFO.name,
+    statusBarStyle: "default",
   },
-  icons: {
-    icon: [
-      {
-        url: "https://assets.chanhdai.com/images/favicon.ico",
-        sizes: "32x32",
-      },
-      {
-        url: "https://assets.chanhdai.com/images/favicon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "https://assets.chanhdai.com/images/favicon-dark.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        media: "(prefers-color-scheme: dark)",
-      },
-    ],
-    apple: {
-      url: "https://assets.chanhdai.com/images/apple-touch-icon.png",
-      type: "image/png",
-      sizes: "180x180",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 }
@@ -151,6 +166,7 @@ export default function RootLayout({
             `,
           }}
         />
+        <JsonLdScript data={personJsonLd} />
         <JsonLdScript data={getWebSiteJsonLd()} />
       </head>
 

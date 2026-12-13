@@ -2,8 +2,8 @@ import { cache } from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { X_HANDLE } from "@/config/site"
 import { getRegistryItem } from "@/lib/registry"
+import { createPageMetadata } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { Index } from "@/registry/__index__"
 import { PreviewProvider } from "@/app/(preview)/components/preview-provider"
@@ -45,39 +45,15 @@ export async function generateMetadata({
     return {}
   }
 
-  const title = item.name
-  const description = item.description
-
-  const blockUrl = `/preview/${item.name}`
-  const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: blockUrl,
-    },
-    openGraph: {
-      url: blockUrl,
-      type: "website",
-      images: {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: X_HANDLE,
-      creator: X_HANDLE,
-      images: [ogImage],
-    },
+  return createPageMetadata({
+    title: item.name,
+    description: item.description ?? "",
+    path: `/preview/${item.name}`,
     robots: {
       index: false,
       follow: false,
     },
-  }
+  })
 }
 
 export default async function PreviewPage({

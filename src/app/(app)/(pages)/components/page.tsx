@@ -1,4 +1,4 @@
-import type { Metadata, Route } from "next"
+import type { Route } from "next"
 import Link from "next/link"
 import { addQueryParams } from "@/utils/url"
 import { Grip, LayoutDashboard } from "lucide-react"
@@ -7,8 +7,9 @@ import type { CollectionPage, WithContext } from "schema-dts"
 import { CARBON_ADS } from "@/config/ads"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { registryConfig } from "@/config/registry"
-import { UTM_PARAMS, X_HANDLE } from "@/config/site"
+import { UTM_PARAMS } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -43,31 +44,11 @@ import {
 const title = "Components"
 const description = "Pixel-perfect, uniquely crafted."
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/components",
-  },
-  openGraph: {
-    url: "/components",
-    type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
-    images: [ogImage],
-  },
-}
+  path: "/components",
+})
 
 function getCollectionPageJsonLd(
   docs: { name: string; slug: string }[]

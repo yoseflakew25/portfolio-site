@@ -6,10 +6,11 @@ import type { SoftwareSourceCode, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
 import { blockCategories } from "@/config/registry"
-import { LICENSE, SOURCE_CODE_GITHUB_URL, X_HANDLE } from "@/config/site"
+import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import { getAllBlockStaticParams } from "@/lib/blocks"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { getRegistryItem } from "@/lib/registry"
+import { createPageMetadata } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
@@ -48,35 +49,12 @@ export async function generateMetadata({
     return {}
   }
 
-  const title = item.name
-  const description = item.description
-
-  const blockUrl = `/blocks/${category}/${item.name}`
-  const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: blockUrl,
-    },
-    openGraph: {
-      url: blockUrl,
-      type: "article",
-      images: {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: X_HANDLE,
-      creator: X_HANDLE,
-      images: [ogImage],
-    },
-  }
+  return createPageMetadata({
+    title: item.name,
+    description: item.description ?? "",
+    path: `/blocks/${category}/${item.name}`,
+    type: "article",
+  })
 }
 
 function getSoftwareSourceCodeJsonLd(

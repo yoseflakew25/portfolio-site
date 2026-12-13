@@ -1,9 +1,8 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { Grip, LayoutDashboard } from "lucide-react"
 
-import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -47,31 +46,11 @@ import { GridItem } from "./grid-item"
 const title = "Component Showcase"
 const description = "Pixel-perfect, uniquely crafted."
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/components/showcase",
-  },
-  openGraph: {
-    url: "/components/showcase",
-    type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
-    images: [ogImage],
-  },
-}
+  path: "/components/showcase",
+})
 
 export default function ComponentsShowcasePage() {
   return (

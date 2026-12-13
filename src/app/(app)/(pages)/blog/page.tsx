@@ -1,10 +1,9 @@
 import { Suspense } from "react"
-import type { Metadata } from "next"
 import type { Blog, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
-import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/utils"
 import {
   PageHeading,
@@ -19,31 +18,11 @@ import { getBlogPosts } from "@/features/doc/data/documents"
 const title = "Blog"
 const description = "Stories, milestones, and things I learn along the way."
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
-    url: "/blog",
-    type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
-    images: [ogImage],
-  },
-}
+  path: "/blog",
+})
 
 function getBlogJsonLd(
   posts: { slug: string; metadata: { title: string; createdAt: string } }[]

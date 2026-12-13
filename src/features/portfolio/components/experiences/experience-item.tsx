@@ -49,7 +49,7 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col gap-x-3 gap-y-1 pr-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="text-xl/6 font-medium">
+            <h3 className="font-heading text-xl/6 font-semibold tracking-tight">
               {website ? (
                 <a
                   className="link"
@@ -90,7 +90,7 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
 
               {website && hostname ? (
                 <a
-                  className="hidden shrink-0 items-center gap-1 text-sm text-muted-foreground opacity-0 transition-[opacity,color] group-hover/company:opacity-100 hover:text-foreground pointer-fine:flex"
+                  className="hidden shrink-0 items-center gap-1 text-sm text-muted-foreground opacity-0 transition-[opacity,color] group-focus-within/company:opacity-100 group-hover/company:opacity-100 hover:text-foreground focus-visible:opacity-100 pointer-fine:flex"
                   href={addQueryParams(website, UTM_PARAMS)}
                   target="_blank"
                   rel="noopener"

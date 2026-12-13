@@ -1,32 +1,22 @@
 import { Suspense } from "react"
-import type { Metadata } from "next"
 
-import { X_HANDLE } from "@/config/site"
+import { createPageMetadata } from "@/lib/seo"
 
 import { Game } from "./game"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Daikanoid",
-  alternates: {
-    canonical: "/game",
+  description: "A desktop-only breakout game.",
+  path: "/game",
+  image: {
+    url: "https://assets.chanhdai.com/images/blog/daikanoid.webp",
+    alt: "Daikanoid",
   },
-  openGraph: {
-    url: "/game",
-    type: "website",
-    images: {
-      url: "https://assets.chanhdai.com/images/blog/daikanoid.webp",
-      width: 1200,
-      height: 630,
-      alt: "Daikanoid",
-    },
+  robots: {
+    index: false,
+    follow: false,
   },
-  twitter: {
-    card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
-    images: ["https://assets.chanhdai.com/images/blog/daikanoid.webp"],
-  },
-}
+})
 
 export default function GamePage() {
   return (

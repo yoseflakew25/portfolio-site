@@ -1,9 +1,9 @@
-import type { Metadata } from "next"
 import { addQueryParams } from "@/utils/url"
 import { ArrowUpRightIcon } from "lucide-react"
 
-import { SPONSORSHIP_URL, UTM_PARAMS, X_HANDLE } from "@/config/site"
+import { SPONSORSHIP_URL, UTM_PARAMS } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -25,31 +25,11 @@ const title = "Sponsors"
 const description =
   "Grateful to the sponsors who make this open-source work possible."
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/sponsors",
-  },
-  openGraph: {
-    url: "/sponsors",
-    type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
-    images: [ogImage],
-  },
-}
+  path: "/sponsors",
+})
 
 const SPONSORS_BY_TIER = SPONSORS.reduce(
   (acc, sponsor) => {

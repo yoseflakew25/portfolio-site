@@ -35,6 +35,11 @@ export const MAIN_NAV: NavItem<Route>[] = [
     title: "Stack",
     href: "/#stack" as Route,
   },
+  {
+    title: "Contact",
+    href: SOCIAL.linkedin.href as Route,
+    external: true,
+  },
 ]
 
 export const MOBILE_NAV: NavItem<Route>[] = [

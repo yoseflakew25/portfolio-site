@@ -1,10 +1,9 @@
 import { Suspense } from "react"
-import type { Metadata } from "next"
 import type { CollectionPage, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
-import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { createPageMetadata } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/utils"
 import {
   PageHeading,
@@ -27,31 +26,11 @@ const title = "Bookmarks"
 const description =
   "Hand-picked articles, courses, books, and references worth your time."
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/bookmarks",
-  },
-  openGraph: {
-    url: "/bookmarks",
-    type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
-    images: [ogImage],
-  },
-}
+  path: "/bookmarks",
+})
 
 const SORTED_BOOKMARKS = sortBookmarksNewestFirst(BOOKMARKS)
 
