@@ -4,6 +4,9 @@ import { SiteBottomNav } from "@/components/site-bottom-nav"
 import { SiteFooterCad } from "@/components/site-footer-cad"
 import { SiteHeader } from "@/components/site-header"
 
+const ScrollLineCar = dynamic(() =>
+  import("@/components/scroll-line-car").then((mod) => mod.ScrollLineCar)
+)
 const ScrollToTop = dynamic(() =>
   import("@/components/scroll-to-top").then((mod) => mod.ScrollToTop)
 )
@@ -15,7 +18,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     // - https://base-ui.com/react/overview/quick-start#ios-26-safari
     <div className="group/layout relative isolate">
       <SiteHeader />
-      <main className="max-w-screen overflow-x-clip px-2">{children}</main>
+      <main className="max-w-screen overflow-x-clip px-2">
+        {children}
+        <ScrollLineCar />
+      </main>
       <SiteFooterCad />
       <div
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50"

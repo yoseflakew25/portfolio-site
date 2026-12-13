@@ -355,6 +355,8 @@
   /* Layout */
   --header-height: --spacing(14);
   --fade-bottom-height: --spacing(24);
+  /* Matches md:max-w-3xl content column used by header / home / pages */
+  --content-max: 48rem;
 }
 
 .dark {
@@ -562,3 +564,4 @@
 #carbonads #carbon-responsive .carbon-poweredby {
   @apply text-xs text-muted-foreground/80 opacity-100;
 }
+
