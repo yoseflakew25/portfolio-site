@@ -121,7 +121,7 @@ export function PortfolioChat() {
 
     if (!configured) {
       setError(
-        "Add NEXT_PUBLIC_GEMINI_API_KEY to .env.local (restrict it to your domain in Google AI Studio)."
+        "Chat is missing NEXT_PUBLIC_GEMINI_API_KEY. Locally add it to .env.local. On Netlify: Environment variables → add it (Production) → redeploy. Restrict HTTP referrers to https://yoseflakew.com/* in Google AI Studio."
       )
       return
     }

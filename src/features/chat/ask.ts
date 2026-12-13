@@ -28,7 +28,7 @@ export async function streamPortfolioReply(options: {
   const apiKey = getApiKey()
   if (!apiKey) {
     throw new Error(
-      "Chat is not configured. Add NEXT_PUBLIC_GEMINI_API_KEY to your env."
+      "Chat is not configured. Set NEXT_PUBLIC_GEMINI_API_KEY in Netlify environment variables (or .env.local locally) and redeploy."
     )
   }
 
